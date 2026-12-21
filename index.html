@@ -396,6 +396,9 @@
             transition: background-color 0.2s;
         }
         
+        .entry-alias {position:absolute;top:0;left:0;width:1px;height:1px;scroll-margin-top:inherit;pointer-events:none}
+        .legacy-note {display:none;font-size:0.9em;margin-bottom:0.75em;font-style:italic}
+        .entry-alias:target + .legacy-note, .legacy-note.matched {display:block}
         .entry:hover {
             background: var(--paper-shade);
         }
@@ -1361,7 +1364,7 @@ footer::before { display: none; }
             <a href="#Z">Z</a><a href="#timeline">§</a><a href="#characters">⁂</a>
         </div>
         <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Search entries..." onkeyup="searchEntries()">
+            <input type="text" id="searchInput" placeholder="Search entries..." oninput="searchEntries()">
         </div>
         <div class="work-filter">
             <label>By Work:</label>
@@ -1377,7 +1380,7 @@ footer::before { display: none; }
             <label>Filter:</label>
             <button class="filter-btn active" data-filter="all">All</button>
             <button class="filter-btn" data-filter="historical">Historical Figures</button>
-            <button class="filter-btn" data-filter="character">Fictional Characters</button>
+            <button class="filter-btn" data-filter="character">Characters</button>
             <button class="filter-btn" data-filter="place">Places</button>
             <button class="filter-btn" data-filter="concept">Concepts &amp; Themes</button>
         </div>
@@ -1968,10 +1971,12 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame">
+<div class="entry" data-works="flame" data-category="place">
+                <span class="entry-alias" id="entry-three-bays-region" aria-hidden="true"></span>
+                <span class="entry-alias" id="entry-west-bay-country-of-ireland" aria-hidden="true"></span>
                 <div class="entry-title">Bay Country</div>
                 <div class="entry-body">
-                    <p>Region of southwestern Ireland encompassing Dingle Bay, Kenmare Bay, and Bantry Bay. Lafferty calls the three bays the “Back Doors of the World.” Their sailors kept up a trade with foreign lands even when that trade was forbidden. Dana is the best boatman on Bantry Bay.</p>
+                    <p>Region of southwestern Ireland comprising Dingle Bay, Kenmare Bay and Bantry Bay. The narrator calls these bays the “Back Doors of the World.” Their sailors kept up a trade with Scandinavia, Iberia and Africa even when the trade was forbidden. Dennis Keene catches “very small birds that make sparrows look like eagles.” It takes a hundred of them to make a meal. Dana is the best boatman on Bantry Bay.</p>
                 </div>
             </div>
             
@@ -2091,9 +2096,10 @@ footer::before { display: none; }
             </div>
             
 <div class="entry" data-works="sardinian" data-category="place">
+                <span class="entry-alias" id="entry-euxine-ocean-black-sea" aria-hidden="true"></span>
                 <div class="entry-title">Black Sea</div>
                 <div class="entry-body">
-                    <p>Large inland sea between Europe and Asia. In the middle of the nineteenth century it was a principal theater of the Crimean War. The Russian naval base at Sevastopol commanded the Crimean coast, and the Ottoman straits controlled passage from the Black Sea to the Mediterranean. Dana and False Jack Galopade sail from Varna with the expedition on 7 September 1854. Ifreann, still suffering the effects of his injuries, remains behind. He later challenges Dana to a naval encounter on the Black Sea. Dana learns that the warship Ifreann claims to command is unfinished and may not even have been started. The apparent sea battle off Saint-Malo proves to be an illusion.</p>
+                    <p>Large inland sea between Europe and Asia. The narrator calls it the “Euxine Ocean” or the “Lucky Ocean” and remarks how little luck the ancient mariners had there. In the middle of the nineteenth century it was a principal theater of the Crimean War. The Russian naval base at Sevastopol commanded the Crimean coast, and the Ottoman straits controlled passage from the Black Sea to the Mediterranean. Dana and False Jack Galopade sail from Varna with the expedition on 7 September 1854. Ifreann, still suffering the effects of his injuries, remains behind. A November storm wrecks ships outside Balaclava harbour. He later challenges Dana to a naval encounter on the Black Sea. Dana learns that the warship Ifreann claims to command is unfinished and may not even have been started. The apparent sea battle off Saint-Malo proves to be an illusion.</p>
                     <small class="entry-sources">SS VI–VII, XI</small>
                 </div>
             </div>
@@ -2193,10 +2199,11 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame,half,island">
+<div class="entry" data-works="flame,half,island" data-category="character">
+                <span class="entry-alias" id="entry-virgin" aria-hidden="true"></span>
                 <div class="entry-title">Blessed Virgin (Mary)</div>
                 <div class="entry-body">
-                    <p>Mother of Christ. Appears as a powerful, militant figure in the series' symbolic landscape. The peasant statue of her in Jane Blaye's shrine depicts her crushing the serpent with "murderous glee," embodying a fierce and triumphant aspect of the divine feminine. Also invoked frequently in prayer by the protagonists, serving as a primary intercessor and source of spiritual strength.</p>
+                    <p>Mother of Christ. In Jane Blaye’s shrine at Hendaye a wooden statue of the Blessed Virgin crushes the serpent with an expression of “murderous glee.” Broken fangs stick in her bleeding feet. Rough Brume carves another statue with blue pebbles for eyes. The narrator says it is at once the Blessed Virgin and Magdelena. In <em>Half a Sky</em> Serafino invokes Jesus, Mary and Joseph on Ifreann’s behalf. Most of the Black Statues brought to the Lancel brothers on Basse-Terre represent the Blessed Virgin.</p>
                 </div>
             </div>
             
@@ -2336,10 +2343,12 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="sardinian">
+<div class="entry" data-works="sardinian" data-category="concept">
+                <span class="entry-alias" id="entry-holy-lions" aria-hidden="true"></span>
                 <div class="entry-title">Brotherhood of the Holy Lions</div>
                 <div class="entry-body">
-                    <p>Religious order with at most nine members at any one time. Lady Valiente appoints Dana “Lion in Residence” at Thorn Castle. Count Cyril says that the Holy Ghost selects all the Castle Lions. Each member decides how strict his vows will be. Dana imposes very strict vows on himself and soon breaks them.</p>
+                    <p>Religious order of at most nine members, who hold their castles by leonine patent. Count Cyril says the Holy Ghost selects the Castle Lions. Lady Valiente appoints Dana “Lion in Residence” at Thorn Castle on Saint Peter’s Island, succeeding Brunone Tirana, who held a temporary patent. In the armoires Dana finds deeds to lands in Thule and Midgard held by virtue of his office. Each Lion decides how strict his vows will be. Dana chooses a severe rule. The bells of Thorn Castle proclaim his fall after his seduction by the Green Thorn. Those of Gate Castle proclaim Ifreann’s fall for saving Carolina. Count Cyril, who once lost a lionship himself, remembers the bells as more excited about it than God was.</p>
+                    <small class="entry-sources">SS II–IV</small>
                 </div>
             </div>
             
@@ -2509,10 +2518,11 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="half" data-category="place">
+<div class="entry" data-category="place" data-works="half,sardinian">
+                <span class="entry-alias" id="entry-horn-cape" aria-hidden="true"></span>
                 <div class="entry-title">Cape Horn</div>
                 <div class="entry-body">
-                    <p>Southernmost headland of the Tierra del Fuego archipelago of southern Chile. Rounding the Horn was, in the age of sail, one of the most dangerous maritime passages in the world. The narrator quotes an earlier seaman who compares the passage to the "death adventure." Wind, currents and ice still threaten a ship the size of the <em>Catherine Dembinska</em>.</p>
+                    <p>Cape on Hornos Island, Chile, at the southern end of the Tierra del Fuego archipelago. An earlier seaman compares rounding the Horn to the “death adventure,” with the same two outcomes, “salvation for the salty elect, or destruction forever.” In sleet and lightning the <em>Catherine Dembinska</em> chooses her own course around the cape. Dana reads Kemper’s <em>Testament</em> by the lightning. In <em>Sardinian Summer</em> he recalls what he read on the approach to the Horn.</p>
                 </div>
             </div>
             
@@ -2686,18 +2696,14 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="sardinian">
-                <div class="entry-title">Cavour, Count (Camillo Benso di Cavour) <span class="historical-marker">[Historical]</span></div>
-                <div class="entry-body">
-                    <p>Minister of Sardinia and Piedmont who represents the kingdom at the Congress of Paris (February 25 to March 30, 1856). In the novel, a secret member of the National Society working for Italian unification, in contrast to open members like Garibaldi. King Victor Emanuele II notes that "there are those who say that my minister Cavour has all the brains in his own head" and worries about finding a replacement for him. Dana and his companions travel to Turin to speak with both Count Cavour and King Victor Emanuele about the Italian situation.</p>
-                </div>
-            </div>
+
             
-<div class="entry" data-works="flame,sardinian">
+<div class="entry" data-works="flame,sardinian" data-category="historical">
+                <span class="entry-alias" id="entry-cavour-count-camillo-benso-di-cavour" aria-hidden="true"></span>
                 <div class="entry-title">Cavour, Count Camillo <span class="historical">[Historical]</span></div>
                 <div class="entry-body">
                     <p><span class="sub-entry-label">Biographical:</span> Camillo Benso, Count of Cavour (1810–1861), a leading figure in the Italian <em>Risorgimento</em> and the first Prime Minister of a unified Italy.</p>
-                    <p><span class="sub-entry-label">Connection:</span> Portrayed as a brilliant but deeply compromised Machiavellian statesman. He calls himself the "puppet-master" of Garibaldi and claims to rule in place of King Victor Emmanuel II. He is one of the "Four Men" marked for substitution. Whether the switch takes place remains uncertain. Dana identifies Cavour as wrestler, sculptor, and ventriloquist, three occupations he associates with a prominent Scalenus Anticus muscle. The complex, morally ambiguous nature of modern statecraft.</p>
+                    <p><span class="sub-entry-label">Connection:</span> Ashley points out how well developed Cavour’s web is, though he has hardly begun his career. In <em>Sardinian Summer</em> Cavour represents Sardinia at the Congress of Paris and belongs secretly to the National Society. King Victor Emanuele II foresees trouble finding Cavour’s successor in 1861. In Turin Cavour tells Dana and O’Boyle that he rules the kingdom and is Garibaldi’s “puppet-master.” Cavour accounts for his prominent neck muscle by his prowess as a wrestler and sculptor. After the dog Giuseppe bids the visitors goodbye, Dana adds a third occupation, ventriloquism. In July 1859 the Prisoner of Naples takes the place of one of four men. Cavour is one of the four. The narrator leaves the reader to guess which man entered the prison.</p>
                 </div>
             </div>
             
@@ -2863,12 +2869,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame,half,sardinian,island">
-                <div class="entry-title">Christ</div>
-                <div class="entry-body">
-                    <p>Central figure of the Christian faith and the metaphysical anchor of the "Green Revolution." The "Center which is everything," the point of absolute reality in a world of illusion and "eccentricity." His Incarnation is the model for the renewal of the world. While figures like Elena Prado offer a blasphemous, carnal interpretation of him, for the protagonists he is the ultimate source of grace, truth, and the divine order they seek to defend.</p>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="flame,half,sardinian">
                 <div class="entry-title">Christ coming</div>
@@ -3126,26 +3127,22 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame">
+<div class="entry" data-works="flame" data-category="concept">
                 <div class="entry-title">Congrega d'Inferno</div>
                 <div class="entry-body">
-                    <p>The "Congregation of Hell" at Sinigaglia. Ashley lists it among the "segmented spiders" of the 1840s.</p>
+                    <p>The “Congregation of Hell” at Sinigaglia. Ashley lists it among the “segmented spiders” of the 1840s. A possible historical parallel occurs in Candido Augusto Vecchi’s <em>La Italia</em> (1851), which mentions a “società infernale” at Sinigaglia and Ancona.</p>
                 </div>
             </div>
             
-<div class="entry" data-works="island">
+<div class="entry" data-works="island" data-category="concept">
+                <span class="entry-alias" id="entry-congress-of-the-animals" aria-hidden="true"></span>
                 <div class="entry-title">Congress of Animals</div>
                 <div class="entry-body">
-                    <p>A hierarchy or parliament of animals in which various creatures hold rank and engage in political conflict. The mongoose holds high rank in the Congress. Tom Cosquin, not yet thirteen, speaks for Barney the Irish weasel. Prince Dorn speaks for the mongoose named King of Darkness. Barney saves Tom when the mongoose attacks him, then kills it in single combat. See also <em>Congress of the Animals</em>.</p>
+                    <p>Most adults on Basse-Terre say the Congress of the Animals is an invention of the children. Tom Cosquin speaks for Barney, the Irish weasel, and Prince Dorn for the mongoose called King of Darkness. Barney saves Tom when the mongoose attacks him and kills it in single combat. The Vermilion Widow announces the settlement. The Irish weasels may no longer kill snakes or mongooses. Prince Dorn and the reborn King of Darkness may take only dream blood from Tom. They take a dram of real blood every night.</p>
                 </div>
             </div>
             
-<div class="entry" data-works="island">
-                <div class="entry-title">Congress of the Animals</div>
-                <div class="entry-body">
-                    <p>Governing body of all animal species on Basse-Terre, which meets to adjudicate inter-species disputes. The Vermilion Widow announces the settlement. The Irish weasels may no longer kill snakes or mongooses. Prince Dorn and the reborn King of Darkness may take only dream blood from Tom Cosquin. They take a dram of real blood every night. See also <em>Congress of Animals</em>.</p>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="flame,half">
                 <div class="entry-title">Congress Poland <span class="historical">[Historical]</span></div>
@@ -3192,7 +3189,7 @@ footer::before { display: none; }
 <div class="entry" data-works="sardinian,island" data-category="place">
                 <div class="entry-title">Constantinople</div>
                 <div class="entry-body">
-                    <p>Capital of the Ottoman Empire (modern Istanbul). Control of Constantinople and the Turkish Straits was one aspect of the nineteenth-century Eastern Question. <em>Sardinian Summer</em> quotes a warning attributed to Napoleon about the consequences of Russian control of the Dardanelles. In <em>First and Last Island</em> the Man with the Spanish Eyes sends the young Lion Mulville to Constantinople.</p>
+                    <p>Capital of the Ottoman Empire (modern Istanbul). Control of Constantinople and the Turkish Straits was one aspect of the nineteenth-century Eastern Question. <em>Sardinian Summer</em> quotes Napoleon’s question “Who is to have Constantinople?” and his warning about Russian control of the Dardanelles. Both occur in his letter to General Caulaincourt of May 31, 1808. In <em>First and Last Island</em> the Man with the Spanish Eyes sends the young Lion Mulville to Constantinople.</p>
                 </div>
             </div>
             
@@ -3224,10 +3221,10 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="sardinian">
+<div class="entry" data-works="sardinian" data-category="place">
                 <div class="entry-title">Corfu</div>
                 <div class="entry-body">
-                    <p>Greek island in the Ionian Sea. In the mid-19th century, under British protection. In a passage that <em>Sardinian Summer</em> attributes to Napoleon, Corfu is one of three places threatened if Russia takes the Dardanelles. The others are Toulon and Naples.</p>
+                    <p>Greek island in the Ionian Sea, under British protection at the time of the Crimean War. In a letter to General Caulaincourt of May 31, 1808, Napoleon warns that control of the Dardanelles would bring Russia to the gates of Toulon, Naples and Corfu. He then asks who is to have Constantinople. <em>Sardinian Summer</em> puts the question first.</p>
                 </div>
             </div>
 
@@ -3247,9 +3244,10 @@ footer::before { display: none; }
             </div>
             
 <div class="entry" data-works="island" data-category="character">
+                <span class="entry-alias" id="entry-red-napoleon-charles-cosmo" aria-hidden="true"></span>
                 <div class="entry-title">Cosmo, Charles (Red Napoleon, Red Melchial)</div>
                 <div class="entry-body">
-                    <p>A principal antagonist in <em>First and Last Island</em>, the embodiment of the "Red Revolution." A German of minor nobility, a charismatic, ruthless, and brilliant strategist who seeks to impose a new world order through terror and manipulation. Gathers an international cadre of revolutionaries ("The Influencers of the World") at Thieves' Town. In one version of events, his men overthrow governments in the Americas and Europe and Pope Pius IX is murdered in Rome. By 1872 Pius is still alive. The witnesses are then thought to have seen the death of a future pope.</p>
+                    <p>German nobleman known as the Red Napoleon. He gathers the “Influencers of the World” at Thieves’ Town. Piet Lancel names Ferdinand Lassalle as Cosmo’s cousin and secret supporter. When Díaz comes to town during Cosmo’s stay, Damiza the Leopard suspects that Díaz intends to seize power in Mexico by foul means. Bruce Oliphant predicts that if Galbritain becomes the next minister, “the Red Napoleon will have England in his pocket.” Even if Disraeli wins, he expects Cosmo to retain much of his influence. In the account of the Terror, Cosmo’s men overthrow governments in the Americas and Europe and Pope Pius IX is murdered in Rome. By 1872 Pius is still alive. The witnesses are then thought to have seen the death of a future pope.</p>
                 </div>
             </div>
             
@@ -3331,17 +3329,13 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="island">
-                <div class="entry-title">Count Vantour</div>
-                <div class="entry-body">
-                    <p>Rough, hard kinsman of Ifreann Chortovitch who acts as resident-in-command of the Porte d'Enfer Estate. Of the "Devils Brood," embodying a crude, physical form of evil. Vantour threatens Tom Cosquin's life after Dana defeats him in the street. After Tom's death, Dana finds Vantour apparently lifeless and cuts his nose, tongue and left foot. Vantour reappears at Greenfields with a lisp and a limp and challenges all seven ballots cast for Dana.</p>
-                </div>
-            </div>
+
             
-<div class="entry" data-works="flame">
+<div class="entry" data-works="flame,sardinian,island" data-category="place">
+                <span class="entry-alias" id="entry-kerry" aria-hidden="true"></span>
                 <div class="entry-title">County Kerry</div>
                 <div class="entry-body">
-                    <p>County in southwestern Ireland, part of the province of Munster. Encompasses the Dingle Peninsula and is a core part of the "Bay Country." Elena Prado introduces her guest as "Count Dana Coscuin of County Kerry in Ireland." The bishop calls him "Non-Count of County Kerry."</p>
+                    <p>County in Munster, in southwestern Ireland. It includes the Dingle Peninsula. Dana’s home is on the Castletown shore of Bantry Bay in County Cork. Elena Prado introduces him as “Count Dana Coscuin of County Kerry in Ireland.” The bishop calls him “Non-Count of County Kerry.” Over breakfast at Gaeta, Dana tells his table companion that he is the Count of Kerry. The man replies that he is the Pope of Rome. In <em>First and Last Island</em> he brings black Kerry cattle to Basse-Terre.</p>
                 </div>
             </div>
             
@@ -3401,12 +3395,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="island" data-category="character">
-                <div class="entry-title">Crimsi Hunter</div>
-                <div class="entry-body">
-                    <p>Charismatic and demagogic politician from the American South. In the account of the Terror, Hunter becomes the eighteenth President of the United States. He disbands the Army and Navy. Private contractors immediately hire two thirds of their men. The competing account restores Grant's election. Cinerama Randolf knows Hunter only as a character in political lampoons.</p>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="island" data-category="historical">
                 <div class="entry-title">Cristofori <span class="historical">[Historical]</span></div>
@@ -3439,7 +3428,7 @@ footer::before { display: none; }
 <div class="entry" data-works="sardinian,island" data-category="character">
                 <div class="entry-title">Crooked Man, The</div>
                 <div class="entry-body">
-                    <p>The crooked man of the nursery rhyme offers a possible parallel for Joseph O’Boyle. In the jail at Sassari, O’Boyle tells Dana, “I have a crooked plan that will make everything straight.” The “crooked mile” recurs in “Snakes Eternal” and in Tom Cosquin’s “Eleven Nights and Days.”</p>
+                    <p>The crooked man of the nursery rhyme offers a possible parallel for Joseph O’Boyle. Carolina Tirana comes to Dana in a dream and tells him, “I have a crooked plan that will make everything straight.” After the duel, O’Boyle repeats the promise word for word in the jail at Sassari. The “crooked mile” recurs in “Snakes Eternal” and in Tom Cosquin’s “Eleven Nights and Days.”</p>
                 </div>
             </div>
 
@@ -3517,11 +3506,11 @@ footer::before { display: none; }
         
         <section class="letter-section" id="D">
             <h2 class="letter-header">D</h2>
-<div class="entry" data-works="sardinian">
+<div class="entry" data-works="sardinian" data-category="historical">
                 <div class="entry-title">D'Allession <span class="historical">[Historical]</span></div>
                 <div class="entry-body">
-                    <p><span class="sub-entry-label">Biographical:</span> The identification with Massimo d'Azeglio (1798–1866) is conjectural. D'Azeglio was a key figure in the Italian <em>Risorgimento</em>—writer, painter, and moderate liberal politician from Piedmont. Prime Minister of Sardinia-Piedmont from 1849 to 1852.</p>
-                    <p><span class="sub-entry-label">Connection:</span> Mentioned as the namesake of a faction on the road to Naples alongside followers of King Amadeus of Savoy and Joseph Bonaparte. Places the series within the competing monarchical and political claims of mid-19th-century Italy.</p>
+                    <p><span class="sub-entry-label">Biographical:</span> Probably Giuseppe d’Alessi, who led the rising at Palermo in August 1647.</p>
+                    <p><span class="sub-entry-label">Connection:</span> On the road to Naples, Dana passes the men of d’Allession between those of Campanella and those of King Amadeus of Savoy. In Umberto Benigni’s “Naples” in <em>The Catholic Encyclopedia</em> (1911), “Giuseppe d’Allessio” (New Advent text) occurs in the same position. The two lists follow the same order from Lautrec through Joseph Bonaparte. Where Benigni has Montemar, <em>Sardinian Summer</em> has Montaman.</p>
                 </div>
             </div>
             
@@ -3599,7 +3588,7 @@ footer::before { display: none; }
 <div class="entry" data-works="sardinian" data-category="place">
                 <div class="entry-title">Dardanelles</div>
                 <div class="entry-body">
-                    <p>Narrow strait in northwestern Turkey connecting the Aegean Sea to the Sea of Marmara. Along with the Bosphorus, separates Europe from Asia; of immense strategic importance for millennia, controlling access to the Black Sea. In the mid-19th century, central to the "Eastern Question." The narrator attributes to Napoleon the warning that Russian control of the Dardanelles would put Russia "at the gates of Toulon, of Naples, and Corfu." Britain and France entered the Crimean War to support the Ottoman Empire and resist Russian expansion.</p>
+                    <p>Narrow strait in northwestern Turkey connecting the Aegean Sea to the Sea of Marmara. Along with the Bosphorus, separates Europe from Asia; of immense strategic importance for millennia, controlling access to the Black Sea. In the mid-19th century, central to the "Eastern Question." In a letter of May 31, 1808, quoted in <em>Sardinian Summer</em>, Napoleon warns that Russian control of the Dardanelles would put Russia "at the gates of Toulon, of Naples, and Corfu." Britain and France entered the Crimean War to support the Ottoman Empire and resist Russian expansion.</p>
                 </div>
             </div>
             
@@ -3767,12 +3756,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame,half,sardinian,island">
-                <div class="entry-title">Devil</div>
-                <div class="entry-body">
-                    <p>Distinct personality and active force in the world, ultimate source of the "Red" revolution and the "Omega" worldview. Catherine Dembinska and the Chi Document name the Devil as the father of Katie Noonan’s son Ifreann Chortovitch. Engages in direct metaphysical conflict with God, contending for the title of "Lord of History." According to Kemper's <em>Testament</em>, the Devil was "unchained" around the mid-18th century after having been bound for a millennium, initiating a new era of evil. Kemper says the thousand years are a mystical measure of time and gives no exact span. Acts through a "Hidden Hand," manipulating human organizations and individuals as puppets. A being of immense power, cunning, and cosmic ambition, the prime mover of the central conflict.</p>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="sardinian">
                 <div class="entry-title">Devil Has Fallen, A</div>
@@ -3823,10 +3807,11 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame,half,sardinian,island">
+<div class="entry" data-works="flame,half,sardinian,island" data-category="character">
+                <span class="entry-alias" id="entry-devil" aria-hidden="true"></span>
                 <div class="entry-title">Devil, The (Satan, Diabolos)</div>
                 <div class="entry-body">
-                    <p>The ultimate antagonist in the cosmology, given the names Satan and Diabolos, grounding him in Judeo-Christian tradition. According to Ifreann, his father communicates with him through "arrogant and murderous dreams," preaching a gospel of destruction, terror, and sadism. In Count Cyril’s account, the Devil boasts that his "wasteland" will last almost forever. Though of immense power, capable of being outwitted or resisted, ultimately subject to a metaphysical order he cannot wholly subvert. A blend of traditional demonic attributes and a more modern, ideological malevolence.</p>
+                    <p>Catherine Dembinska and the Chi Document name the Devil as the father of Katie Noonan’s son Ifreann Chortovitch. When Damisa asks his father’s name, the creature still partly recognizable as Ifreann answers “Diabolos.” Ifreann says that almost his only contact with his father came through “arrogant and murderous dreams.” In Count Cyril’s account the Devil boasts that his “wasteland” will last almost forever. Kemper’s <em>Testament</em> dates the unbinding of the Devil to about the middle of the eighteenth century. The thousand years of his bondage, Kemper says, are a mystical measure of time. The “Hidden Hand” passes from one puppet to another.</p>
                 </div>
             </div>
             
@@ -3966,9 +3951,10 @@ footer::before { display: none; }
             </div>
             
 <div class="entry" data-works="half" data-category="historical">
+                <span class="entry-alias" id="entry-good-thief" aria-hidden="true"></span>
                 <div class="entry-title">Dismas, Saint (The Good Thief)</div>
                 <div class="entry-body">
-                    <p>The traditional name for the "Good Thief" crucified with Jesus Christ, who repented and was promised Paradise. As eight people carry the gold-filled coffin to the ship in Amsterdam, the narrator exclaims, "By the Good Thief Saint Dismas, that coffin was heavy!" Kemper had underestimated its weight.</p>
+                    <p>The traditional name for the "Good Thief" crucified with Jesus Christ, who repented and was promised Paradise (Luke 23:39–43). As eight people carry the gold-filled coffin to the ship in Amsterdam, the narrator exclaims, "By the Good Thief Saint Dismas, that coffin was heavy!" Kemper had underestimated its weight.</p>
                 </div>
             </div>
             
@@ -4169,7 +4155,7 @@ footer::before { display: none; }
 <div class="entry" data-works="flame" data-category="place" id="entry-dromere-castle" data-index-alias="Dromere Castle">
                 <div class="entry-title">Dromare Castle</div>
                 <div class="entry-body">
-                    <p>The narrator lists Dromare Castle and Kenmare as the two towns on Kenmare Bay. The name may refer to Dromore Castle, a Gothic Revival country house built in County Kerry between 1831 and 1838. Its inclusion grounds the mythic landscape of the "Back Doors of the World" with specific, contemporary historical details.</p>
+                    <p>The narrator lists Dromare Castle and Kenmare as the two towns on Kenmare Bay. The name may refer to Dromore Castle, a Gothic Revival country house built in County Kerry between 1831 and 1838.</p>
                 </div>
             </div>
             
@@ -4318,10 +4304,10 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="island">
+<div class="entry" data-works="island" data-category="concept">
                 <div class="entry-title">Elect of God</div>
                 <div class="entry-body">
-                    <p>Used with deep irony, referring to Oliver Cromwell. Appears in the opening of "Seven Heads Upon the Sea," where the narrator claims Cromwell told his soldiers that Irishmen have tails. By labeling the Puritan dictator one of God's Elect, the series immediately satirizes the self-serving, supremacist theology used to justify the brutal colonization and oppression of Ireland. Highlights the perversion of religious ideas into instruments of political and cultural warfare.</p>
+                    <p>At the opening of <em>First and Last Island</em> the narrator calls Oliver Cromwell “one of the Elect of God” and credits him with telling his soldiers that Irishmen have tails six inches long. The two reports that follow appear in Seumas MacManus’s <em>The Story of the Irish Race</em> (426, n. 6). Neither report names Cromwell as the speaker.</p>
                 </div>
             </div>
 
@@ -4426,6 +4412,7 @@ footer::before { display: none; }
             </div>
 
 <div class="entry" data-works="half" data-category="place">
+                <span class="entry-alias" id="entry-haiku" aria-hidden="true"></span><span class="legacy-note" data-former="haiku">The former entry for Haiku has been withdrawn. The claim about haiku at Greenfields could not be traced. The passage about the poets concerns Ecuador.</span>
                 <div class="entry-title">Escarpe</div>
                 <div class="entry-body">
                     <p>As the ship enters Guayaquil, Milagroso Moreno tells Dana that the small city of Escarpe has nine hundred famous poets among its thousand men. Guayaquil is the "light-minded port" he describes. The narrator credits Ecuador's coast and highlands alike with supplying the Americas with a "floating world of intellectuals."</p>
@@ -4497,13 +4484,7 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="sardinian" data-category="place">
-                <div class="entry-title">Euxine Ocean (Black Sea) <span class="historical">[Historical]</span></div>
-                <div class="entry-body">
-                    <p>The Black Sea, the large inland sea between Europe and Asia. Its Greek name means “hospitable sea,” a euphemism for waters ancient mariners had good reason to fear. Lafferty gives “Lucky Ocean” as an alternative name and remarks that ancient sailors found it no great luck. In the Crimean War the Russian naval base at Sevastopol and the passage from the Black Sea to the Mediterranean brought Russian, Ottoman, British, and French interests into conflict. Ifreann, claiming command of a Russian warship, taunts Dana to find a Turkish one and fight him. A November storm wrecks ships outside Balaclava harbour. The next apparent engagement between the two men takes place off Saint-Malo.</p>
-                    <small class="entry-sources">SS VI–VII, XI</small>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="half">
                 <div class="entry-title">Evangelica dicta</div>
@@ -4594,10 +4575,10 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="flame">
+<div class="entry" data-works="flame,sardinian" data-category="concept">
                 <div class="entry-title">Fair play</div>
                 <div class="entry-body">
-                    <p>Ifreann offers Dana the choice of weapons. Dana tosses him a rapier. The fight is hardly even. Ifreann stands on a ledge high above Dana, his legs protected by heavy leather boots. This asymmetry is a central challenge for the protagonists: they are bound by moral laws that their adversaries freely violate. Their struggle is not merely to defeat evil but to do so without becoming evil themselves, maintaining fair play even when it is not offered to them.</p>
+                    <p>Ifreann offers Dana the choice of weapons. Dana tosses him a rapier. Ifreann stands on a ledge high above Dana, his legs protected by heavy leather boots. In <em>Sardinian Summer</em> Dana tells Carolina Tirana, “He will cheat, but he will pay off when the cheating is over with.”</p>
                 </div>
             </div>
 
@@ -4863,18 +4844,12 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="sardinian" data-category="place">
-                <div class="entry-title">Fort of the Lilies (Fuertes de las Azucenas)</div>
-                <div class="entry-body">
-                    <p>Fuertes de las Azucenas. Neither the English nor the Spanish name has been traced in the four novels. The identification of a Guadeloupe fort of this name as one of eight surviving Spanish and French forts is likewise unconfirmed. The facing fortresses relevant to Dana’s lionship are Thorn Castle and Gate Castle at Carloforte on San Pietro. For the flower’s association with Bourbon royalty, see Lilies.</p>
-                    <small class="entry-sources">SS II–III</small>
-                </div>
-            </div>
+
             
-<div class="entry" data-works="flame,half,sardinian,island">
+<div class="entry" data-works="flame,half,sardinian,island" data-category="concept">
                 <div class="entry-title">Fortune</div>
                 <div class="entry-body">
-                    <p>A fickle, often personified force in the characters' lives. Angelene describes Dana Cosquin as the "soldier and seaman of high fortune." In Amsterdam Scheherazade’s belly is a transparent globe where "all the fortunes were devised and tried out first." Distinguished from Providence, which is divinely ordered. Fortune is the realm of chance, luck, and contingency—a space where human agency and supernatural intervention interact unpredictably. Navigating fortune is a key skill for the protagonists.</p>
+                    <p>Angelene describes Dana Cosquin as the “soldier and seaman of high fortune.” In Amsterdam Scheherazade’s belly is a transparent globe where “all the fortunes were devised and tried out first.” Bright Fate, who directs Dana to Hendaye, appears under her own name.</p>
                 </div>
             </div>
 
@@ -4974,26 +4949,17 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-category="character" data-works="sardinian,island">
-                <div class="entry-title">Galopade, False Jack</div>
-                <div class="entry-body">
-                    <p>Name already applied to John Andrew MacCobble before his marriage to Aileen Dinneen. Distinguished from "True Jack" Galopade, the original bearer of the name and Dana's fellow survivor of the <em>Catherine Dembinska</em>. A farmer, cattle dealer and carriage-maker, he organizes the horse races at Lynchy Farm. His epithet "False" suggests his secondary status relative to the "true" figures in Dana's life, a stand-in or substitute rather than an original. Represents the pragmatic, earthbound side of Irish life, prospering through cunning and commerce while the great metaphysical struggles rage elsewhere.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="half,sardinian,island" data-category="character">
+                <span class="entry-alias" id="entry-galopade-lord" aria-hidden="true"></span>
                 <div class="entry-title">Galopade, Jack (True Jack, Lord Jack Galopade)</div>
                 <div class="entry-body">
-                    <p>The real Jack Galopade, as distinguished from "False Jack" (John Andrew MacCobble who took his identity). True Jack survives the sea battle and swims with Dana for three days, acquiring an "Ocean Change" that leaves both men with "a touch of the strange fishiness" for life. He marries Elaine Kingsberry, daughter of Lord Kingsberry "who has possibly the finest mind in England." Lord Jack Galopade is appointed Governor of the British Island of St. Lucia, from which position he assists Dana's network. The couple visits Dana at Seven Heads Castle, often traveling with Lord Joseph Peter Barbary (Barbary Joe). After the toss of a gold florin, the narrator believes it was False Jack who went with Dana and True Jack who went with Elaine. It is of Dana and False Jack that he says "neither would ever regret it."</p>
+                    <p>Jack Galopade of Basse-Terre, a member of the Company. John Andrew MacCobble is False Jack Galopade. True Jack survives the sea battle and swims with Dana for three days, acquiring an "Ocean Change" that leaves both men with "a touch of the strange fishiness" for life. Scheherazade tells True Jack that his grandfather was Lord Galopade of England and sets about producing the papers to prove it. He marries Elaine Kingsberry, daughter of Lord Kingsberry "who has possibly the finest mind in England." Lord Jack Galopade is appointed Governor of the British Island of St. Lucia, from which position he assists Dana's network. The couple visits Dana at Seven Heads Castle, often traveling with Lord Joseph Peter Barbary (Barbary Joe). After the toss of a gold florin, the narrator believes it was False Jack who went with Dana and True Jack who went with Elaine. It is of Dana and False Jack that he says "neither would ever regret it."</p>
                 </div>
             </div>
 
-<div class="entry" data-works="half,sardinian,island">
-                <div class="entry-title">Galopade, Lord</div>
-                <div class="entry-body">
-                    <p>Jack Galopade of Basse-Terre, member of the Company and husband of Elaine Kingsberry. Scheherazade tells him his grandfather was Lord Galopade of England and sets about producing the papers to prove it. A figure of the British establishment who has aligned himself with the "Green" cause, demonstrating that the revolution transcends national boundaries. His title and position provide cover and resources for the Company's activities. The marriage links Galopade to the English aristocracy through the Kingsberry line—her father "has possibly the finest mind in England"—creating a hybrid node within the Green network.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame,half,sardinian">
                 <div class="entry-title">Gamble</div>
@@ -5161,12 +5127,7 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="half" data-category="historical">
-                <div class="entry-title">Good Thief</div>
-                <div class="entry-body">
-                    <p>Saint Dismas, the penitent thief crucified with Christ who was promised Paradise. The narrator invokes him as Dana’s party moves the heavy child’s coffin in Amsterdam. His example demonstrates that redemption is possible even at the last moment, even for those whose lives have been defined by transgression. The "good" in Good Thief is crucial—he is not merely a thief who got lucky but one who, in his final moments, recognized truth and aligned himself with it. A figure of hope for the fallen, including Dana after his own "falls."</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame,half">
                 <div class="entry-title">Gospel</div>
@@ -5319,12 +5280,7 @@ footer::before { display: none; }
         
         <section class="letter-section" id="H">
             <h2 class="letter-header">H</h2>
-<div class="entry" data-category="concept">
-                <div class="entry-title">Haiku</div>
-                <div class="entry-body">
-                    <p>The attribution of haiku to the literary circle at Greenfields remains unverified. The phrase “floating world of intellectuals” in <em>Half a Sky</em> refers to the writers and thinkers of Ecuador. See <em>Escarpe</em>.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame,half">
                 <div class="entry-title">Halo</div>
@@ -5435,7 +5391,7 @@ footer::before { display: none; }
 <div class="entry" data-works="flame,half,sardinian,island" data-category="concept">
                 <div class="entry-title">Hero</div>
                 <div class="entry-body">
-                    <p>A central role, embodied most fully by Dana Coscuin. In the minstrelsy on Basse-Terre Dana plays a “double person,” at once “craven clown and great battler.” After he overcomes Count Vantour the crowd in Thieves’ Town hails him as a hero, but his own party calls him a show-off. The hero's journey involves falls and restorations, moral failures and redemptions. True heroism requires alignment with the "Green" principle, commitment to the creative order despite personal cost. “The deputy elected by the Lord,” from Shakespeare’s <em>Richard II</em>, is an epigraph to the chapter in which Dana is elected Count Prasimos.</p>
+                    <p>A central role, embodied most fully by Dana Coscuin. In the minstrelsy on Basse-Terre Dana plays a “double person,” at once “craven clown and great battler.” After he overcomes Count Vantour the crowd in Thieves’ Town hails him as a hero, but Mary Margaret McGinty jeers, “How ham-actorly, how show-boaty!” The hero's journey involves falls and restorations, moral failures and redemptions. True heroism requires alignment with the "Green" principle, commitment to the creative order despite personal cost. “The deputy elected by the Lord,” from Shakespeare’s <em>Richard II</em>, is an epigraph to the chapter in which Dana is elected Count Prasimos.</p>
                 </div>
             </div>
 
@@ -5495,13 +5451,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="sardinian" data-category="concept">
-                <div class="entry-title">Holy Lions</div>
-                <div class="entry-body">
-                    <p>Brotherhood of the Holy Lions, a religious and chivalric order with no more than nine members at any one time. Its members hold their castles by leonine patent and combine military command with a rule of personal conduct. On Saint Peter’s Island, Dana succeeds Brunone Tirana, who held a temporary patent, as Lion of Thorn Castle. In its armoires he finds deeds to lands in Thule and Midgard held in his capacity as a member of the brotherhood. The opposing lionship at Gate Castle belongs to Ifreann. Dana’s seduction by the Green Thorn costs him his office. The bells of Thorn Castle proclaim his fall, and those of Gate Castle proclaim Ifreann’s fall for saving Carolina. Count Cyril, who once lost a lionship himself, remembers the bells as more excited about it than God was.</p>
-                    <small class="entry-sources">SS II–IV</small>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="flame">
                 <div class="entry-title">Holy Roman Empire <span class="historical">[Historical]</span></div>
@@ -5538,12 +5488,7 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="half,sardinian" data-category="place">
-                <div class="entry-title">Horn, Cape</div>
-                <div class="entry-body">
-                    <p>Cape on Chile’s Hornos Island at the southern end of the Tierra del Fuego archipelago, legendary for its dangerous waters. Rounding the Horn is presented as a trial comparable to the "death adventure," with only two outcomes: "salvation for the salty elect, or destruction forever." A rite of passage, the ultimate test of seamanship and courage. Dana and his companions round the Horn, demonstrating their worthiness for the challenges ahead. The Cape is a geographical and symbolic threshold, a point where ordinary voyaging becomes mythic quest.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame,half,sardinian,island">
                 <div class="entry-title">Horror</div>
@@ -5552,10 +5497,10 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="flame,half,sardinian,island">
+<div class="entry" data-works="flame,half,sardinian,island" data-category="concept">
                 <div class="entry-title">Horse</div>
                 <div class="entry-body">
-                    <p>A creature of power, nobility, and mythic significance. The “Hidden Horses of Ireland” have survived the Famine in the mountains. In a fireside story, Irish captains divert Alaric’s Roman stallions to Ireland, adding to the native stock. Dana battles a "devil-beast" stallion on Basse-Terre. The Gauchos of Argentina are defined by their horsemanship. Horses are symbols of martial prowess, aristocratic status, and natural nobility—aligned with the "Green" principle of organic, rooted power. The horse is companion and instrument for the hero, its strength and spirit extensions of his own.</p>
+                    <p>A creature of power, nobility, and mythic significance. The “Hidden Horses of Ireland” have survived the Famine in the mountains. In a fireside story, Irish captains divert Alaric’s Roman stallions to Ireland, adding to the native stock. The Skibbereen Castle Prayer invokes the Puca and Enchanted Horses together. Dana battles a "devil-beast" stallion on Basse-Terre. The Gauchos of Argentina are defined by their horsemanship. Horses are symbols of martial prowess, aristocratic status, and natural nobility—aligned with the "Green" principle of organic, rooted power. The horse is companion and instrument for the hero, its strength and spirit extensions of his own.</p>
                 </div>
             </div>
 
@@ -5609,9 +5554,10 @@ footer::before { display: none; }
             </div>
             
 <div class="entry" data-works="island" data-category="character">
+                <span class="entry-alias" id="entry-crimsi-hunter" aria-hidden="true"></span>
                 <div class="entry-title">Hunter, Crimsi</div>
                 <div class="entry-body">
-                    <p>In one version of events Crimsi Hunter defeats Ulysses S. Grant and becomes president of the United States. By mid-1872 the narrator affirms that Grant won. Mary Margaret McGinty knows Hunter as a character in political lampoons. Napoleon III remembers having him arrested. His name may play on “crimson” and “hunter,” suggesting both his alignment with the Red Revolution and his predatory nature. His ascent to power is engineered by the same forces promoting the "Red Napoleon" Charles Cosmo and represents the extension of the demonic conspiracy into American politics. A puppet president, his rule advances the mechanistic, atheistic agenda threatening the world order.</p>
+                    <p>Politician from Charleston and associate of Charles Cosmo. In the account of the Terror, Hunter defeats Ulysses S. Grant in 1868 and becomes the eighteenth president of the United States. He disbands the Army and Navy. Private contractors immediately hire two thirds of the men. Cosmo later has Hunter hanged in Washington. By mid-1872 the narrator affirms that Grant won the election. Mary Margaret McGinty and Cinerama Randolf know Hunter only from political lampoons. Napoleon III remembers having him arrested in Thieves’ Town and says he disappeared from a French prison.</p>
                 </div>
             </div>
 
@@ -5869,10 +5815,11 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="flame,half,sardinian,island">
+<div class="entry" data-works="flame,half,sardinian,island" data-category="character">
+                <span class="entry-alias" id="entry-christ" aria-hidden="true"></span>
                 <div class="entry-title">Jesus Christ</div>
                 <div class="entry-body">
-                    <p>The central figure of Christianity, whose Incarnation is the model for the "Alpha" principle and whose Passion is parodied by Ifreann's "devil wounds." Pope Pius IX laments his difficulty in "receiving communication from Christ," highlighting the challenges of divine-human relationship even for the Vicar of Christ. The series's Christology is orthodox: Christ is true God and true man, the Word made Flesh, the source of salvation. All the cosmic struggle ultimately relates to Him—the Green Revolution serves His kingdom; the Red seeks to overthrow it.</p>
+                    <p>At breakfast with Dana in Gaeta, Pope Pius IX complains, “As vicar of Christ I have great difficulty in receiving communication from Christ.” Dana has the same trouble with Count Cyril. In <em>Half a Sky</em> the priest of Basse-Terre compares the world to a whirlpool and identifies Christ with its center. For the priest the Center is everything and what lies off center is almost nothing. Dana objects that the priest’s account leaves no room for the opposition between the Green and Red Revolutions. In <em>Sardinian Summer</em> Ifreann sets his “thirteen devil wounds” against the five wounds of Christ. The Black Statues of Basse-Terre include images of Christ.</p>
                 </div>
             </div>
 
@@ -5944,12 +5891,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame,sardinian,island">
-                <div class="entry-title">Kerry</div>
-                <div class="entry-body">
-                    <p>County in southwestern Ireland, encompassing Dingle Bay and Kenmare Bay—two of the three "Back Doors of the World." A region of dramatic mountain and coastal scenery, Gaelic-speaking communities, and historical independence from English control. Kerry represents the deep, traditional Ireland, a landscape of ancient associations and resilient culture. Dana’s home is on the Castletown shore of Bantry Bay in County Cork. He jokes that he is the Count of Kerry.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame,half,sardinian,island">
                 <div class="entry-title">Kill</div>
@@ -6086,7 +6028,7 @@ footer::before { display: none; }
 <div class="entry" data-works="island" data-category="character">
                 <div class="entry-title">Ledwich, Robin</div>
                 <div class="entry-body">
-                    <p>The newest of the boys at Joseph O’Boyle’s Travelers Inn. Robin and one other boy excuse themselves from the religious instruction given by Monte Albani, the Priest-Music-Master. On a very foul day at sea, Robin becomes very seasick. He shows great interest in a particular tree down a slope from the Inn and asks fearfully "What is it called in the Bible?"—suggesting the Judas Tree. Robin disappears one night after dark, sending "a sort of might shock" through the group, though he returns before morning dawn, claiming "I think I was sleep-walking." When the boys spin to determine who among them is the traitor, the indicator stops on Robin Ledwich's name. He later hangs himself on the Judas Tree, and the remaining eleven must "become twelve again."</p>
+                    <p>William Coxley, the ten-year-old son of a local gentryman, enters Joseph O’Boyle’s Travelers Inn under the name Robin Ledwich. He and one other boy excuse themselves from the religious instruction given by Monte Albani, the Priest-Music-Master. Robin takes a fearful interest in a tree down the slope from the inn and asks what it is called in the Bible. He disappears one night and returns before dawn. When the boys spin to discover the traitor among them, the indicator stops at Robin’s name. He hangs himself on the Judas Tree. The remaining eleven must “become twelve again.”</p>
                 </div>
             </div>
 
@@ -6189,11 +6131,12 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="half,sardinian" data-category="concept">
-                <div class="entry-title">Lilies</div>
+<div class="entry" data-category="concept" data-works="half" id="entry-lilies" data-index-alias="Lilies">
+                <span class="entry-alias" id="entry-fort-of-the-lilies-fuertes-de-las-azucenas" aria-hidden="true"></span><span class="legacy-note" data-former="fort of the lilies (fuertes de las azucenas)">The former entry for Fort of the Lilies has been withdrawn. Neither name for the fort could be traced in the novels. The flower occurs in this epithet.</span>
+                <div class="entry-title">Lily of Quito</div>
                 <div class="entry-body">
-                    <p>Flowers traditionally associated with purity and, through the fleur-de-lis, with the French monarchy and the Bourbon royal house, whose Spanish branch also bore the emblem. Those associations suggest the claims of legitimate succession and purity of purpose in the Green Revolution. Lafferty gives the flower a particular devotional use in Ecuador. The narrator names the saint remembered in Quito as the “Lily of Quito,” a matter of local pride in the city’s rivalry with Guayaquil. There is also a possible contrast with the Green Thorn whose wound costs Dana his lionship. The proposed Fort of the Lilies on Basse-Terre has not been traced in the novels.</p>
-                    <small class="entry-sources">HAS V; SS III</small>
+                    <p>Epithet of Mariana de Jesús de Paredes, whom the narrator of <em>Half a Sky</em> calls “Maria Ana de Jesu de Paredes y Flores.” Quito had a saint and Guayaquil had none. The narrator says this was the only superiority Guayaquil ever admitted to Quito.</p>
+                    <small class="entry-sources">HAS V</small>
                 </div>
             </div>
             
@@ -6308,10 +6251,11 @@ footer::before { display: none; }
         
         <section class="letter-section" id="M">
             <h2 class="letter-header">M</h2>
-<div class="entry" data-works="sardinian,island">
+<div class="entry" data-works="sardinian,island" data-category="character">
+                <span class="entry-alias" id="entry-galopade-false-jack" aria-hidden="true"></span>
                 <div class="entry-title">MacCobble, John Andrew</div>
                 <div class="entry-body">
-                    <p>Also known as "False Jack" Galopade, husband of Aileen Dinneen. A farmer, cattle dealer and carriage-maker, he organizes the horse races at Lynchy Farm. His epithet "False" distinguishes him from "True Jack" Galopade, marking him as a secondary, substitute figure. Represents the pragmatic, commercial dimension of Irish life, making his way through cunning and deal-making while the great metaphysical struggles occur elsewhere. A fixed point in Dana's Irish world, managing affairs in his absence.</p>
+                    <p>Farmer, cattle dealer and carriage-maker who organizes the horse races at Lynchy Farm. He is already called False Jack Galopade before he marries Aileen Dinneen. True Jack Galopade, Dana’s fellow survivor of the <em>Catherine Dembinska</em>, marries Elaine Kingsberry.</p>
                 </div>
             </div>
             
@@ -6609,10 +6553,10 @@ footer::before { display: none; }
         
         <section class="letter-section" id="N">
             <h2 class="letter-header">N</h2>
-<div class="entry" data-works="flame,half,sardinian,island">
+<div class="entry" data-works="flame,half,sardinian,island" data-category="concept">
                 <div class="entry-title">Name</div>
                 <div class="entry-body">
-                    <p>A matter of deep significance, not merely label but identity. Before meeting Dana, Charley Oceaan believes Dana Coscuin is a code name drawn from the landmarks of Basse-Terre. Lord Joseph Peter Barbary, the Barbary Ape, doubles his own kind into his name. Ifreann's name means "Hell." Gabriel Castle becomes Aasel Castle at an unknown date. Names can be changed, stolen, or hidden; they can reveal truth or conceal it. The naming of things is an act of power, a participation in divine creativity or demonic distortion.</p>
+                    <p>Before meeting Dana, Charley Oceaan believes Dana Coscuin is a code name drawn from the landmarks of Basse-Terre. Barbary Joe credits Scheherazade with obtaining his title, Lord Joseph Peter Barbary. Ifreann’s name means “Hell.” Gabriel Castle becomes Aasel Castle at an unknown date.</p>
                 </div>
             </div>
 
@@ -7540,12 +7484,7 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="island">
-                <div class="entry-title">Red Napoleon (Charles Cosmo)</div>
-                <div class="entry-body">
-                    <p>A revolutionary figure who styles himself "the Red Napoleon," the genius behind the global conspiracy of the Red Revolution. Charles Cosmo brokers and backs revolutions all over the world, manipulating governments and revolutionary movements to advance the mechanistic, atheistic agenda. When Díaz comes to Thieves' Town while Cosmo is there, Damiza the Leopard suspects that Díaz intends to seize power in Mexico by foul means. Piet Lancel names Ferdinand Lassalle as Cosmo's cousin and secret supporter. Bruce Oliphant predicts that if Galbritain becomes the next minister, "the Red Napoleon will have England in his pocket." He expects Cosmo to retain much of his influence even if Disraeli wins. A figure of immense intelligence and malevolence, he is the human face of the organized evil opposing the Green Revolution, the Devil's most capable human instrument.</p>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="flame,half,sardinian">
                 <div class="entry-title">Red Revolution</div>
@@ -7815,12 +7754,7 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="flame" data-category="historical">
-                <div class="entry-title">Saint Teresa</div>
-                <div class="entry-body">
-                    <p>Invoked by the "converted" Elena Prado as patron of her new resolution to live a life of penitence. The reference to the great Spanish mystic highlights the theatricality and potential insincerity of Elena's transformation. By placing herself under the patronage of a genuine saint known for ecstatic spiritual experiences, Elena's performance of piety is rendered either profound miracle or masterful, blasphemous deception.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame">
                 <div class="entry-title">Sainte Erma</div>
@@ -8231,11 +8165,12 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="flame">
+<div class="entry" data-works="flame" data-category="historical">
+                <span class="entry-alias" id="entry-saint-teresa" aria-hidden="true"></span>
                 <div class="entry-title">Teresa of Ávila, Saint <span class="historical">[Historical]</span></div>
                 <div class="entry-body">
                     <p><span class="sub-entry-label">Biographical:</span> Teresa of Ávila (1515–1582), Spanish Carmelite nun, mystic, author, and reformer. A central Counter-Reformation figure whose works on mystical prayer (<em>The Interior Castle</em>, <em>The Way of Perfection</em>) are seminal texts in Christian spirituality.</p>
-                    <p><span class="sub-entry-label">Connection:</span> Elena Prado invokes "the great Teresa and the great Catherine," presumably Teresa of Ávila and Catherine of Siena, to support her claims of carnal, physical union with Christ. She urges Dana to "<em>Read what they really wrote</em> about their encounters," twisting mystical ecstasy into evidence for her "Omega" worldview—a deliberate co-opting and perversion of orthodox mystical theology.</p>
+                    <p><span class="sub-entry-label">Connection:</span> Elena Prado appeals to the visions of “the great Teresa and the great Catherine,” presumably Teresa of Ávila and Catherine of Siena, in arguing for a carnal interpretation of union with Christ. She tells Dana, “<em>Read what they really wrote</em> about their encounters.” Shortly afterward she promises to marry Dana, give her wealth to the poor and live a good life. She asks Our Lady and Saint Teresa to preserve her in this resolution.</p>
                 </div>
             </div>
 
@@ -8360,12 +8295,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame">
-                <div class="entry-title">Three Bays region</div>
-                <div class="entry-body">
-                    <p>Geographical area in southwestern Ireland comprising Dingle Bay, Kenmare Bay, and Bantry Bay. The narrator calls the bays the "Back Doors of the World" and recalls illicit trade with Scandinavia, Iberia and Africa. The source of Dana's elemental, sea-forged character, a land of deep-rooted myth, resilience, and enduring Gaelic spirit resisting assimilation.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame">
                 <div class="entry-title">Three Castle Head</div>
@@ -8714,9 +8644,10 @@ footer::before { display: none; }
             </div>
 
 <div class="entry" data-works="island" data-category="character">
+                <span class="entry-alias" id="entry-count-vantour" aria-hidden="true"></span>
                 <div class="entry-title">Vantour, Count</div>
                 <div class="entry-body">
-                    <p>Antagonist and "kinsman of Ifreann Chortovitch," serving as resident-in-command of Porte d'Enfer Estate on Basse-Terre. A "rough Count" and member of the "Devils Brood," embodying cruder, more direct demonic opposition than metaphysical Ifreann. His conflict with Dana is physical and immediate, culminating in confrontation where Dana mutilates him. The localized, landed power of the demonic, a territorial enforcer. Vantour tells Dana that Tom Cosquin will die that night. After Tom’s death Dana finds Vantour apparently lifeless at Porte d’Enfer. Vantour reappears at the Great Appointment with a new nose, a lisp and a cane.</p>
+                    <p>Kinsman of Ifreann Chortovitch, one of the “Devils Brood” and resident-in-command of the Porte d’Enfer Estate on Basse-Terre. After Dana defeats him in Thieves’ Town, Vantour tells him that Tom Cosquin will die that night. After Tom’s death Dana finds Vantour apparently lifeless at Porte d’Enfer. He cuts off the tip of Vantour’s nose, slits his tongue and cuts the tendons in the sole of his left foot. Vantour reappears at the Great Appointment with a new nose, a lisp and a cane. He challenges all seven ballots cast for Dana by the dead electors, then withdraws his challenges one by one.</p>
                 </div>
             </div>
             
@@ -8800,12 +8731,7 @@ footer::before { display: none; }
                 </div>
             </div>
             
-<div class="entry" data-works="flame,island">
-                <div class="entry-title">Virgin</div>
-                <div class="entry-body">
-                    <p>The Blessed Virgin Mary is presented as powerful, active, culturally specific spiritual force, rather than passive object of devotion. The statue in Jane Blaye's shrine is a "wild country virgin" with an expression of "murderous glee" as she crushes the serpent, an "unbreakable Hendaye virgin of a girl." This strips conventional pietistic sentimentality, re-imagining her as formidable, almost violent combatant in cosmic struggle. The sacred is an active, powerful, partisan participant in the world.</p>
-                </div>
-            </div>
+
             
 <div class="entry" data-works="flame,half,sardinian,island">
                 <div class="entry-title">Virtue</div>
@@ -8896,12 +8822,7 @@ footer::before { display: none; }
                 </div>
             </div>
 
-<div class="entry" data-works="flame">
-                <div class="entry-title">West Bay Country of Ireland</div>
-                <div class="entry-body">
-                    <p>Region of southwestern Ireland encompassing the three great bays of Dingle, Kenmare, and Bantry. The "Back Doors of the World," linked in the narrator’s account by illicit trade to Scandinavia, Iberia and Africa. A world of self-reliant fishermen, bird-hunters, and storytellers, characterized by deep-seated, almost pagan vitality and resistance to external authority. The formative ground of Dana, its distinctive blend of fierce independence, ancient lore, and Catholic faith serving as template for his character. The unique practice of consuming "very small birds that make sparrows look like eagles" symbolizes a culture thriving on overlooked resources.</p>
-                </div>
-            </div>
+
 
 <div class="entry" data-works="flame,half" data-category="place">
                 <div class="entry-title">Western Continents</div>
@@ -8927,7 +8848,7 @@ footer::before { display: none; }
 <div class="entry" data-works="sardinian,island" data-category="concept">
                 <div class="entry-title">Wicked flesh</div>
                 <div class="entry-body">
-                    <p>An epigraph in <em>First and Last Island</em> attributes the following lament to St. Francis de Sales. "Oh wicked flesh, Oh treacherous body, thou hast betrayed me." The body as a site of temptation and betrayal of the spirit's higher intentions. Central to Dana's fall as a "Thorned Lion," where he succumbs to a "sudden and powerful and well-woven seduction" that is a "flesh-tangle." Explores the Augustinian tension between spirit and flesh, portraying the body as both a source of vitality and a vessel for sin that can lead to a fall from grace.</p>
+                    <p>“Oh wicked flesh, Oh treacherous body, thou hast betrayed me.” The epigraph to chapter 4 of <em>First and Last Island</em> credits Francis of Sales. In his <em>Introduction to the Devout Life</em> (part 3, chap. 23), Francis puts the complaint in the mouth of a man who blames his body for his own sins. Francis compares him to Balaam beating his ass. The fault lies with the soul. In <em>Sardinian Summer</em> Dana’s seduction by the Green Thorn is a “flesh-tangle.”</p>
                 </div>
             </div>
 
@@ -9267,7 +9188,7 @@ footer::before { display: none; }
                         </div>
                         
                         <div class="character-card">
-                            <h4><a href="#entry-red-napoleon-charles-cosmo" class="defined-term xref">Red Napoleon</a></h4>
+                            <h4><a href="#entry-cosmo-charles-red-napoleon-red-melchial" class="defined-term xref">Red Napoleon</a></h4>
                             <div class="character-role">Charles Cosmo • Revolutionary broker</div>
                             <p>Backs revolutions worldwide. Positions himself to take over the "new mechanistic world." Piet Lancel names Ferdinand Lassalle as Cosmo’s cousin. The narrator reports that Cosmo hanged Rex Randolf at Thieves’ Town. Dana later cannot identify Rex among the bodies. Rex’s wife Cinerama says he died in a hospital in upstate New York.</p>
                             <div class="character-connections">
@@ -9344,7 +9265,7 @@ footer::before { display: none; }
                             <div class="character-role">MacCobble's wife • Irish heroine</div>
                             <p>Dana’s cousin and the wife of John Andrew MacCobble (False Jack Galopade). <em>Half a Sky</em> calls her both Aileen and Eileen Dinneen. <em>First and Last Island</em> introduces her as Aileen Dineen MacCobble. On June 21, 1862, she and John stand in nooses at Lynchy Farm while twenty British soldiers lie captive. Strong-voiced even "constricted" by a hemp rope.</p>
                             <div class="character-connections">
-                                <strong>Key connections:</strong> <a href="#entry-galopade-false-jack" class="defined-term xref">False Jack Galopade</a> (husband), <a href="#entry-cosquin-dana-dana-my-love-straw-hair-count-dana" class="defined-term xref">Dana Cosquin</a> (cousin)
+                                <strong>Key connections:</strong> <a href="#entry-maccobble-john-andrew" class="defined-term xref">False Jack Galopade</a> (husband), <a href="#entry-cosquin-dana-dana-my-love-straw-hair-count-dana" class="defined-term xref">Dana Cosquin</a> (cousin)
                             </div>
                             <div class="work-badges">
                                 <span class="work-badge">FIG</span>
@@ -9539,41 +9460,67 @@ footer::before { display: none; }
             "entry-gruenland-kemper": ["Kemper Gruenland"],
             "entry-cima-tancredi": ["Tancredi Cima"],
             "entry-oceaan-charley-the-man-with-the-spooky-eyes": ["Charley Oceaan"],
-            "entry-galopade-jack-true-jack-lord-jack-galopade": ["Jack Galopade", "True Jack"],
-            "entry-kingsberry-elaine": ["Elaine Kingsberry", "Lady Elaine Galopade", "Lady Galopade"],
-            "entry-barbary-joe-lord-joseph-peter-barbary": ["Barbary Joe"],
+            "entry-galopade-jack-true-jack-lord-jack-galopade": ["Jack Galopade", "True Jack", "Lord Galopade", "Lord John True Galopade", "True Jack Galopade", "Galopade, Lord"],
+            "entry-kingsberry-elaine": ["Elaine Kingsberry", "Lady Elaine Galopade", "Lady Galopade", "Lady Elaine"],
+            "entry-barbary-joe-lord-joseph-peter-barbary": ["Barbary Joe", "Lord Joe Barbary"],
             "entry-oboyle-joseph-dana-false-dana-the-holy-ghost": ["Joseph O'Boyle", "The Holy Ghost of the wild Horsemanship"],
             "entry-paradiso-charlotta": ["Charlotta Paradiso", "Charlotta Paradisio", "Charlotta O’Boyle"],
             "entry-dinneen-aileen-maccobble": ["Aileen Dinneen", "Aileen MacCobble"],
             "entry-chortovitch-ifreann-son-of-the-devil-purple-devil": ["Ifreann Chortovitch"],
             "entry-dorn-prince": ["Prince Dorn"],
-            "entry-red-napoleon-charles-cosmo": ["Red Napoleon"],
             "entry-rex-randolf": ["Rex Randolf"],
             "entry-jokkebrok-scheherazade": ["Scheherazade Jokkebrok"],
             "entry-tirana-carolina-y-olimpo-lady-in-the-red-velvet-mask": ["Carolina Tirana"],
             "entry-tirana-ercule": ["Ercule Tirana"],
             "entry-valiente-tirana-lady": ["Lady Valiente", "Lady Valiente Tirana"],
-            "entry-galopade-false-jack": ["False Jack Galopade", "False Jack"],
             "entry-sabatelli-general-damiano": ["General Sabatelli"],
             "entry-chastel-rosa": ["Rosa Chastel"],
-            "entry-hiodra-sea-monster": ["Hiodra"],
+            "entry-hiodra-sea-monster": ["Hiodra", "sea monster Hiodra"],
             "entry-tirana-serafino": ["Serafino Tirana"],
             "entry-mcginty-mary-margaret": ["Mary Margaret"],
             "entry-cosmo-mary-gretchen": ["Mary Gretchen"],
             "entry-cosmo-professor-max": ["Max Cosmo"],
-            "entry-cosmo-charles-red-napoleon-red-melchial": ["Charles Cosmo"],
+            "entry-cosmo-charles-red-napoleon-red-melchial": ["Charles Cosmo", "Red Napoleon", "Red Napoleon (Charles Cosmo)"],
             "entry-saint-peters-island": ["St. Peter's Island", "San Pietro"],
-            "entry-francis-de-sales-saint": ["Francis de Sales", "Saint Francis de Sales"],
+            "entry-francis-de-sales-saint": ["Francis de Sales", "Saint Francis de Sales", "Francis of Sales"],
             "entry-damisa-the-leopard": ["Damiza the Leopard"],
             "entry-iveragh-mountains": ["Iuerach Mountains"],
             "entry-holy-ghost": ["The Holy Ghost"],
             "entry-manzoni-father-giovanni": ["Father Manzoni"],
             "entry-croonin-father": ["Father Croinin", "Father Croonin"],
             "entry-king-of-darkness-mongoose": ["King of Darkness"],
-            "entry-brume-magdelena-holy-panther": ["Magdelene Brume", "Magdalena Brume", "Magdalena Brune", "Magdelena Brune"],
+            "entry-brume-magdelena-holy-panther": ["Magdelene Brume", "Magdalena Brume", "Magdalena Brune", "Magdelena Brune", "Magdelena Brume"],
             "entry-brume-malandrino": ["Malandrino Brune"],
             "entry-the-twelve-apostles": ["Twelve Apostles"],
-            "entry-tirana-brunone": ["Brunone Tirana"]
+            "entry-tirana-brunone": ["Brunone Tirana"],
+            "entry-cape-horn": ["Horn", "Horn, Cape"],
+            "entry-cavour-count-camillo": ["Count Cavour", "Camillo Benso di Cavour", "Cavour, Count", "Count of Cavour", "Cavour, Count (Camillo Benso di Cavour)"],
+            "entry-hunter-crimsi": ["Crimsi Hunter"],
+            "entry-bay-country": ["Three Bays", "West Bay Country", "Three Bays region", "West Bay Country of Ireland"],
+            "entry-black-sea": ["Euxine Ocean", "Lucky Ocean", "Euxine Ocean (Black Sea)"],
+            "entry-dallession": ["Giuseppe d’Alessi", "Giuseppe d’Allessio"],
+            "entry-bonaparte-joseph": ["Joseph Bonaparte"],
+            "entry-ledwich-robin": ["William Coxley"],
+            "entry-dood-christus-kerk": ["Dead Christ Church", "Dead-Christ-Church"],
+            "entry-oboyles-inn": ["Land-and-Ocean Travelers Inn", "Land-and-Sea Travelers Inn"],
+            "entry-blessed-virgin-mary": ["Blessed Virgin Mary", "Virgin Mary", "Virgin"],
+            "entry-albani-monte-priest-music-master": ["Father Monte Albani"],
+            "entry-devout-life": ["Introduction to the Devout Life"],
+            "entry-dismas-saint-the-good-thief": ["Saint Dismas", "Good Thief"],
+            "entry-blaye-christian": ["Christian Blaye"],
+            "entry-victoria-queen": ["Queen Victoria"],
+            "entry-la-plata": ["Río de la Plata"],
+            "entry-eamg-irish-weasels": ["Irish weasel"],
+            "entry-brudenell-james-thomas-seventh-earl-of-cardigan": ["Lord Cardigan"],
+            "entry-lord-of-the-flies": ["Lord of Flies"],
+            "entry-devil-the-satan-diabolos": ["Satan", "Diabolos", "The Devil", "Devil"],
+            "entry-vantour-count": ["Count Vantour"],
+            "entry-congress-of-animals": ["Congress of the Animals"],
+            "entry-county-kerry": ["Kerry"],
+            "entry-brotherhood-of-the-holy-lions": ["Holy Lions"],
+            "entry-maccobble-john-andrew": ["Galopade, False Jack", "False Jack Galopade", "False Jack"],
+            "entry-jesus-christ": ["Christ"],
+            "entry-teresa-of-vila-saint": ["Saint Teresa"]
         };
 
         // Build index of all entries
@@ -9764,7 +9711,7 @@ footer::before { display: none; }
                         // For single-word terms require a capitalized, mid-sentence match
                         // (a deliberate reference), so incidental lowercase words never link.
                         let replaced = false;
-                        const parts = html.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<em>(?:The Flame Is Green|Half a Sky|Sardinian Summer|First and Last Island)<\/em>)/i);
+                        const parts = html.split(/(<a\b[^>]*>[\s\S]*?<\/a>|<em>(?:The Flame Is Green|Half a Sky|Sardinian Summer|First and Last Island|The Devil Is Dead|Doctor Faustus|The Back Door of History|The Catholic Encyclopedia|Democracy in America|The Old Regime and the Revolution|Cœur de Lion|The Red Napoleon)<\/em>|\bLatin America(?:ns?)?\b|\bLady Church\b|\bNational (?:Assembly|Society)\b|\bRough-House Contest\b|\bJoseph Daniel O['’]Boyle\b|\bMarie Teresa\b|\bPeter Gorman\b|\bBuenos Aires Province\b|\bDingle Peninsula\b|\bSnakes Eternal\b|\b(?:the )?Vermilion Widow\b|\bDead Christ Church(?=,? or Dood-Christus-Kerk)\b|\bUnited Kingdom\b|\bLord Protector\b|\bKing Amadeus of Savoy\b|\b(?:Uruguay Rivers?|Concepción del Uruguay)\b)/i);
                         for (let k = 0; k < parts.length && !replaced; k++) {
                             if (k % 2) continue;
                             const midStart = k > 0;
@@ -9773,6 +9720,8 @@ footer::before { display: none; }
                                 if (term === 'life' && (id === 'entry-devout-life' || /^ of Jesus/.test(str.slice(offset + match.length)))) return match;
                                 if (term === 'a vision' && id !== 'entry-america') return match;
                                 if (id === 'entry-dembinska-catherine' && term === 'lady' && /^\s+Church/.test(str.slice(offset + match.length))) return match;
+                                if (term === 'jack galopade' && /\bFalse\s+$/i.test(str.slice(0,offset))) return match;
+                                if (term === 'red napoleon' && /\bepigraph to ["“]?the\s+$/i.test(str.slice(0, offset))) return match;
                                 let target = entry;
                                 if (id === 'entry-oboyle-joseph-dana-false-dana-the-holy-ghost' && /^(the )?holy ghost$/.test(term)) return match;
                                 if (term === 'buenos aires' && /province of\s+$/i.test(str.slice(0, offset))) return match;
@@ -9787,6 +9736,30 @@ footer::before { display: none; }
                                     if (match[0] !== match[0].toUpperCase()) return match;
                                     const before = str.slice(0, offset).replace(/<[^>]*>/g, '').replace(/&[a-z]+;/gi, ' ');
                                     const after = str.slice(offset + match.length);
+                                    if (/^\p{L}/u.test(after)) return match;
+                                    if (term === 'america' && id === 'entry-western-continents') return match;
+                                    if (term === 'america' && ['entry-world-under-half-a-sky','entry-china','entry-unlucky-land'].includes(id)) target = entryIndex['western continents'];
+                                    if (term === 'jack' && (id === 'entry-blow-hole' || id === 'entry-jokkebrok-scheherazade')) target = entryIndex['jack galopade'];
+                                    if (term === 'lord' && (/^\s+(?:of the Flies|Acton)\b/i.test(after))) return match;
+                                    if (term === 'jack' && (/\b(True|False)\s+$/i.test(before) || /^\s+Galopade\b/i.test(after))) return match;
+                                    if (term === 'lord' && /^\s+Galopade\b/i.test(after)) return match;
+                                    if (term === 'flores' && id === 'entry-lilies') return match;
+                                    if (term === 'coxley' && /\bWilliam\s+$/i.test(before)) return match;
+                                    if (term === 'christ' && id === 'entry-jesus-christ') return match;
+                                    if (term === 'bonaparte' && id === 'entry-bonaparte-joseph') return match;
+                                    if (term === 'uruguay' && id === 'entry-parana-river') return match;
+                                    if (term === 'kingsberry' && /^\s+by birth\b/i.test(after)) return match;
+                                    if (term === 'brume' && /\bMagdelena\s+$/i.test(before)) target = entryIndex['magdelena brume'];
+                                    if (term === 'blaye' && id === 'entry-toulouse') target = entryIndex['christian blaye'];
+                                    if (term === 'ercule' && id === 'entry-knowledge') target = entryIndex['ercule tirana'];
+                                    if (term === 'teresa' && id === 'entry-teresa-of-vila-saint') return match;
+                                    if (term === 'queen' && id === 'entry-victoria-queen') return match;
+                                    if (term === 'queen' && (id === 'entry-burial' || id === 'entry-lively-samuel')) target = entryIndex['queen victoria'];
+                                    if (term === 'bantry' && id === 'entry-ireland') target = entryIndex['bantry bay'];
+                                    if (term === 'dingle' && id === 'entry-ireland') target = entryIndex['dingle bay'];
+                                    if ((term === 'bantry' || term === 'dingle') && /^\s+Bays?\b/.test(after) && id !== 'entry-ireland') return match;
+                                    if (term === 'america' && /\bSouth\s+$/i.test(before)) return match;
+                                    if (!target || target.id === id) return match;
                                     if (term === 'indian' && (/\bEast\s+$/i.test(before) || /^\s+elephant\b/i.test(after))) return match;
                                     if (term === 'adam' && /^['’]s apple\b/i.test(after)) return match;
                                     if (term === 'cork' && (/\b(county|west|southern|coast["”]? of)\s+$/i.test(before) || /^\s+shore\b/i.test(after))) return match;
@@ -9830,11 +9803,14 @@ footer::before { display: none; }
         
         // Apply current filter and search
         function applyFilters() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
             
             allEntries.forEach(({element}) => {
-                const matchesSearch = searchTerm === '' || 
-                    element.textContent.toLowerCase().includes(searchTerm) ||
+                const note = element.querySelector('.legacy-note');
+                const former = note && searchTerm.length >= 3 && !['the','of the','las'].includes(searchTerm) && note.dataset.former.includes(searchTerm);
+                if (note) note.classList.toggle('matched', Boolean(former));
+                const matchesSearch = former || searchTerm === '' || 
+                    (note ? element.querySelector('.entry-title').textContent + ' ' + element.querySelector('.entry-body').textContent : element.textContent).toLowerCase().includes(searchTerm) ||
                     (element.dataset.indexAlias || '').toLowerCase().includes(searchTerm) ||
                     (element.dataset.searchNames || '').includes(searchTerm);
                 const matchesFilter = currentFilter === 'all' || 
@@ -10193,7 +10169,9 @@ function setup(api){
    let id;
    try{id=decodeURIComponent(value.replace(/^#/,''))}catch{return}
    if(!id||id.length>350)return;
-   const el=document.getElementById(id)||document.getElementById('entry-'+id);
+   const found=document.getElementById(id)||document.getElementById('entry-'+id);
+   const el=found?.classList.contains('entry-alias')?found.closest('.entry'):found;
+   if(cos)document.querySelectorAll('.legacy-note').forEach(n=>n.classList.toggle('matched',n.previousElementSibling===found));
    if(el && !el.matches('article.entry,.entry,.letter-section,.work-group,.work-row,section[id^="section-"]'))return;
    if(argo&&el){
      if(!el.classList.contains('expanded'))el.querySelector('.entry-header')?.click();
@@ -10206,7 +10184,7 @@ function setup(api){
  api.command((op,val)=>{
   if(op==='query'&&typeof val==='string'){
    input.value=val;input.dispatchEvent(new Event('input',{bubbles:true}));
-   if(cos)window.searchEntries();
+
    panel(false,true);
    clearTimeout(timer);timer=setTimeout(()=>{state(true);api.measure()},argo?230:10);
   }else if(op==='browse')panel(!!val);
