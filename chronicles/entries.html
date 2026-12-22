@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Chronicles · Companion entries</title></head>
+<body>
+<script>
+/* Serve the Companion's own rendered entries, including its editorial cross-references.
+   Only the two published readers can request them. No independent copy of the entries. */
+(() => {
+  const origins = new Set([location.origin, 'https://www.arriveateasterwine.com', 'https://arriveateasterwine.com']);
+  if (window === parent) return;
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.title = 'A Coscuin Companion';
+  const read = new Promise(resolve => {
+    frame.onload = () => {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.querySelector('.entry[id] .work-indicator')) return;
+      const parts = el => Array.from(el.childNodes, child => {
+        if (child.nodeType === Node.TEXT_NODE) return child.data;
+        if (child.nodeType !== Node.ELEMENT_NODE) return '';
+        const type = child.localName;
+        if (type === 'a') return ['a',child.hash.slice(1),child.textContent];
+        if (['em','strong','i','b','p','small','span','br','sup','sub'].includes(type)) return [type,...parts(child)];
+        return child.textContent;
+      });
+      const result = [];
+      for (const entry of doc.querySelectorAll('.entry[id]')) {
+        const title = entry.querySelector('.entry-title').cloneNode(true);
+        const works = title.querySelector('.work-indicator');
+        const label = works?.textContent || '';
+        works?.remove();
+        result.push([entry.id,[title.textContent.trim(),label,parts(entry.querySelector('.entry-body'))]]);
+      }
+      for (const alias of doc.querySelectorAll('.entry-alias[id]')) {
+        const id = alias.closest('.entry')?.id;
+        const original = result.find(row => row[0] === id);
+        if (original) result.push([alias.id,original[1]]);
+      }
+      resolve(result);
+    };
+    frame.src = '../';
+    document.body.append(frame);
+  });
+  addEventListener('message', async e => {
+    if(e.source !== parent || !origins.has(e.origin) || e.data !== 'coscuin-entries-v1') return;
+    parent.postMessage({coscuinEntries:await read},e.origin);
+  });
+})();
+</script>
+</body></html>
